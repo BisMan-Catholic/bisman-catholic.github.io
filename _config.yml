@@ -19,6 +19,8 @@ plugins: []
 
 exclude:
   - README.md
+  - CLAUDE.md
+  - AGENTS.md
   - Gemfile
   - Gemfile.lock
   - vendor
