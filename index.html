@@ -1,0 +1,47 @@
+---
+layout: default
+title: BisMan Catholic
+---
+<section class="hero">
+  <img src="{{ '/assets/logo.svg' | relative_url }}" width="112" height="112" alt="BisMan Catholic logo">
+  <h1>BisMan Catholic</h1>
+  <p><b>{{ site.tagline }}</b></p>
+</section>
+
+<div class="prose">
+  <p>BisMan Catholic is a small development organization making native Apple apps for Catholic life at home: marriage, family, money and faith. Every app is free, collects no data, and keeps everything on your devices and in your own iCloud account.</p>
+
+  <h2 id="apps">Apps</h2>
+</div>
+
+{%- assign apps = site.pages | where: "section", "overview" | sort: "order" %}
+<ul class="app-list">
+  {%- for app in apps %}
+  <li class="app-card" id="{{ app.app }}">
+    <img class="app-icon" src="{{ app.icon | relative_url }}" width="64" height="64" alt="">
+    <div>
+      <h3><a href="{{ app.url | relative_url }}">{{ app.name }}</a></h3>
+      <p>{{ app.summary }}</p>
+      <p class="meta">{{ app.platforms }}</p>
+      <p class="links">
+        <a href="{{ app.url | relative_url }}">Overview</a>
+        <a href="{{ app.url | append: 'privacy/' | relative_url }}">Privacy Policy</a>
+        <a href="{{ app.url | append: 'support/' | relative_url }}">Support</a>
+      </p>
+    </div>
+  </li>
+  {%- endfor %}
+</ul>
+
+<div class="prose">
+  <h2>What every app promises</h2>
+  <ul>
+    <li><b>Free.</b> No subscriptions, no in-app purchases and no ads.</li>
+    <li><b>Data Not Collected.</b> Your data lives on your devices and in your iCloud account, and in the accounts of anyone you choose to share with. The developer can't see it.</li>
+    <li><b>Made for two.</b> Where it makes sense, an app is built for a husband and wife to use together, through Apple's own iCloud sharing.</li>
+    <li><b>Native.</b> SwiftUI, on the newest Apple operating systems, using the platform the way Apple intends.</li>
+  </ul>
+
+  <h2>About the logo</h2>
+  <p>A gold cross over water, on Marian blue: Christ above the waters of Baptism, which make a Christian and are blessed again in every sacramental marriage. Blue and gold are Our Lady's colors, the same ones the apps' icons use.</p>
+</div>

@@ -1,0 +1,24 @@
+title: BisMan Catholic
+tagline: Free, private apps for Catholic families, built for iPhone, iPad, Mac and Apple Watch.
+description: Privacy policies, support and overviews for the BisMan Catholic apps.
+url: https://bisman-catholic.github.io
+baseurl: ""
+
+# Public repository where people report problems and suggest ideas for every app.
+# The app repositories are private, so their own Issues pages aren't reachable by the public.
+issues_repo: BisMan-Catholic/bisman-catholic.github.io
+
+permalink: pretty
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+
+# No plugins: nothing is loaded from outside the site.
+plugins: []
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

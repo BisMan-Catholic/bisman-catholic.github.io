@@ -1,0 +1,104 @@
+/* BisMan Catholic: Marian blue and gold, light and dark. System fonts only. */
+:root {
+  color-scheme: light dark;
+  --blue: #2a4ba8;
+  --navy: #0e1f55;
+  --gold: #e2b44e;
+  --gold-deep: #a97a22;
+  --bg: #ffffff;
+  --surface: #f5f7fc;
+  --border: #dde3f0;
+  --text: #1a2340;
+  --muted: #5a6480;
+  --heading: var(--navy);
+  --link: var(--blue);
+  --accent: var(--gold-deep);
+  --button-bg: var(--blue);
+  --button-text: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1430;
+    --surface: #121d40;
+    --border: #24315c;
+    --text: #e6eaf5;
+    --muted: #a3acc7;
+    --heading: #ffffff;
+    --link: #f2cf74;
+    --accent: var(--gold);
+    --button-bg: var(--gold);
+    --button-text: #0b1430;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+a { color: var(--link); text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, .button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+img { max-width: 100%; }
+
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: .5rem 1rem; z-index: 10; }
+
+.site-header, main, .site-footer { max-width: 760px; margin: 0 auto; padding: 0 1.25rem; }
+.site-header { padding-top: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+.brand { display: inline-flex; align-items: center; gap: .6rem; color: var(--heading); text-decoration: none; font-weight: 600; }
+.brand img { border-radius: 7px; }
+main { padding-top: 1.5rem; padding-bottom: 3rem; }
+.site-footer { border-top: 1px solid var(--border); padding-top: 1rem; padding-bottom: 2rem; color: var(--muted); font-size: .875rem; }
+.site-footer p { margin: .35rem 0; }
+
+h1, h2, h3 { color: var(--heading); line-height: 1.25; }
+h1 { font-size: 1.9rem; margin: .5rem 0 1rem; }
+h2 { font-size: 1.35rem; margin: 2rem 0 .6rem; padding-bottom: .3rem; border-bottom: 2px solid var(--gold); }
+h3 { font-size: 1.1rem; margin: 1.5rem 0 .4rem; }
+.prose p, .prose li { max-width: 68ch; }
+.prose ul, .prose ol { padding-left: 1.3rem; }
+.prose li { margin: .3rem 0; }
+.prose table { border-collapse: collapse; width: 100%; font-size: .95rem; display: block; overflow-x: auto; }
+.prose th, .prose td { border: 1px solid var(--border); padding: .45rem .6rem; text-align: left; vertical-align: top; }
+.prose th { background: var(--surface); }
+.prose code { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 0 .3em; font-size: .9em; }
+.muted, .updated { color: var(--muted); font-size: .95rem; }
+.note { background: var(--surface); border-left: 4px solid var(--gold); padding: .75rem 1rem; border-radius: 0 8px 8px 0; }
+
+/* Home */
+.hero { text-align: center; padding: 1rem 0 .5rem; border-bottom: 1px solid var(--border); margin-bottom: 1.25rem; }
+.hero img { border-radius: 25px; }
+.hero h1 { margin: .75rem 0 .25rem; }
+.hero p { margin: 0 0 1rem; }
+.app-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+.app-card { display: flex; gap: 1rem; align-items: flex-start; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1rem; }
+.app-card h3 { margin: 0 0 .25rem; }
+.app-card h3 a { color: var(--heading); text-decoration: none; }
+.app-card p { margin: .25rem 0; }
+.app-card .meta { color: var(--muted); font-size: .9rem; }
+.app-card .links { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .95rem; }
+.app-icon { border-radius: 22.5%; flex: none; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+
+/* App pages */
+.app-hero { display: flex; align-items: center; gap: 1rem; }
+.app-name { font-size: 1.5rem; font-weight: 700; color: var(--heading); margin: 0; }
+.app-tagline { margin: .15rem 0 0; color: var(--muted); }
+.tabs { display: flex; gap: .25rem; margin: 1.25rem 0 .5rem; border-bottom: 1px solid var(--border); overflow-x: auto; }
+.tabs a { padding: .55rem .9rem; text-decoration: none; color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -1px; white-space: nowrap; font-weight: 500; }
+.tabs a:hover { color: var(--heading); }
+.tabs a[aria-current="page"] { color: var(--heading); border-bottom-color: var(--gold); }
+
+.help { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0; }
+.button { display: inline-block; padding: .6rem 1.1rem; border-radius: 10px; background: var(--button-bg); color: var(--button-text); text-decoration: none; font-weight: 600; }
+.button.secondary { background: transparent; color: var(--link); border: 2px solid currentColor; }
+
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  h1 { font-size: 1.6rem; }
+  .app-card { flex-direction: column; }
+  .app-hero .app-icon { width: 64px; height: 64px; }
+}

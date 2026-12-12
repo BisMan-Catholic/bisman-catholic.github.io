@@ -1,0 +1,31 @@
+---
+layout: default
+---
+{%- comment -%}
+  Shared layout for every app page. Each app is one folder with three pages:
+    index.md    (section: overview) holds the app's details in its front matter
+    privacy.md  (section: privacy)
+    support.md  (section: support)
+  All three set `app:` to the folder name. The privacy and support pages read the
+  app's name and icon from its overview page, so they only live in one place.
+{%- endcomment -%}
+{%- assign app = site.pages | where: "app", page.app | where: "section", "overview" | first -%}
+{%- assign base = app.url -%}
+<div class="app-hero">
+  <img class="app-icon" src="{{ app.icon | relative_url }}" width="88" height="88" alt="{{ app.name }} icon">
+  <div>
+    <p class="app-name">{{ app.name }}</p>
+    <p class="app-tagline">{{ app.tagline }}</p>
+  </div>
+</div>
+
+<nav class="tabs" aria-label="{{ app.name }} pages">
+  <a href="{{ base | relative_url }}"{% if page.section == "overview" %} aria-current="page"{% endif %}>Overview</a>
+  <a href="{{ base | append: 'privacy/' | relative_url }}"{% if page.section == "privacy" %} aria-current="page"{% endif %}>Privacy</a>
+  <a href="{{ base | append: 'support/' | relative_url }}"{% if page.section == "support" %} aria-current="page"{% endif %}>Support</a>
+</nav>
+
+<article class="prose">
+  <h1>{{ page.heading | default: page.title }}</h1>
+{{ content }}
+</article>
