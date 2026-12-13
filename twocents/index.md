@@ -9,7 +9,7 @@ app_name: Two Cents
 store_name: "Two Cents: Couples Budget"
 tagline: A shared budget for two, right inside Messages.
 summary: "A shared monthly budget for couples, inside the app and in your iMessage thread, synced through iCloud. On the App Store as Two Cents: Couples Budget."
-platforms: iPhone, iOS 27 or later
+platforms: iPhone, iOS 27 or later · Apple Watch and Mac optional
 icon: /twocents/icon.png
 app_store_url: https://apps.apple.com/app/id6843227311
 description: Two Cents is a free iPhone app for couples who budget together, with a shared monthly budget in the app and in your iMessage thread.
@@ -26,7 +26,11 @@ On the App Store as **[Two Cents: Couples Budget]({{ page.app_store_url }})**.
 - **Who spent what.** Every expense records who logged it, and the People tab breaks down each person's spending by category.
 - **Siri and Shortcuts.** "Log Gas in Two Cents." "How much is left in Two Cents?" "How much is left for Groceries in Two Cents?" Every action is also in the Shortcuts app.
 - **Automatic Apple Pay logging.** Set up a Shortcuts Transaction automation once, and every Apple Pay tap is logged on its own. Two Cents remembers which category each store belongs to.
-- **Widgets.** See what's left this month on your Home Screen (small, medium and large) or Lock Screen (circular and rectangular).
+- **Import from Apple Card or your bank.** Export transactions from Wallet as a CSV, or download one from your bank, and share it to Two Cents. A preview picks a category for every purchase, skips payments and credits, flags anything already in your budget, and knows who made each purchase.
+- **Rollover and recurring bills.** Carry what's left in a category into next month, and have bills like the mortgage or subscriptions added on their due day, with a "Coming Up" list.
+- **Notifications.** A heads-up when your spouse logs something, when a category hits 80% or goes over, and when the month wraps up.
+- **Apple Watch and Mac.** Check what's left and log an expense from your wrist. On the Mac, see the whole budget in one window and drop a CSV on it to import.
+- **Widgets and quick logging.** See what's left this month on your Home Screen (small, medium and large) or Lock Screen (circular and rectangular). Tap "+" on the widget, or add the **Log Expense** control to Control Center or the Action button, to jump straight to Add Expense.
 
 ## Getting started
 
