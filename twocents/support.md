@@ -39,6 +39,10 @@ In your conversation, tap **＋**, then **More**, then **Two Cents**.
 
 The same steps are in the app under **Settings → Siri, Shortcuts & Apple Wallet**.
 
+### Can I import transactions from Apple Card or my bank?
+
+Yes. Export transactions from Wallet (**Apple Card → Card Balance → Export Transactions → CSV**), or download a CSV from your bank, and share it to Two Cents. You can also use **Settings → Import Transactions**, or drop the file on the Mac app. A preview shows every purchase with a category already picked before anything is imported.
+
 ### Does Two Cents cost anything?
 
 No. Two Cents is free, with no accounts and no ads.
@@ -50,5 +54,7 @@ Stop sharing from **Settings → Invite Spouse → Stop Sharing**. To remove eve
 ## Requirements
 
 - iPhone with iOS 27 or later
+- Apple Watch with watchOS 11 or later (optional)
+- Mac with macOS 15 or later (optional)
 - iCloud turned on. Sharing needs both people signed in to iCloud.
 - Apple Pay logging needs a card in Apple Wallet and a Shortcuts automation.

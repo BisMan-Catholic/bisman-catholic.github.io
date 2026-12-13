@@ -19,6 +19,8 @@ Your budget, categories and expenses are stored on your device and in your own i
 - **iCloud**, to sync and share your budget.
 - **Messages**, only when you open the Two Cents iMessage app. It posts the messages you choose to send. It can't read your conversations.
 - **Siri and Shortcuts**, only when you use a Two Cents action. Wallet transaction details reach the app only if you set up a Shortcuts automation yourself.
+- **Notifications**, only if you allow them. They're made on your device (when your spouse logs an expense, when a category reaches 80% or goes over, and at the end of the month), and nothing is sent to a server. Turn each one off in Settings.
+- **Files**, only the ones you choose, like a CSV of transactions to import. The file is read on your device, and only the expenses you keep are added to your budget.
 
 ## No tracking
 
