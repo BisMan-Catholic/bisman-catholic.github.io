@@ -9,7 +9,7 @@ app_name: Two Cents
 store_name: "Two Cents: Couples Budget"
 tagline: A shared budget for two, right inside Messages.
 summary: "A shared monthly budget for couples, inside the app and in your iMessage thread, synced through iCloud. On the App Store as Two Cents: Couples Budget."
-platforms: iPhone and iPad, iOS 27 or later · Apple Watch and Mac optional
+platforms: iPhone, iOS 27 or later
 icon: /twocents/icon.png
 app_store_url: https://apps.apple.com/app/id6843227311
 description: Two Cents is a free iPhone app for couples who budget together, with a shared monthly budget in the app and in your iMessage thread.
@@ -20,18 +20,13 @@ On the App Store as **[Two Cents: Couples Budget]({{ page.app_store_url }})**.
 
 ## Features
 
-- **Monthly budgets that make sense at a glance.** Give each category a monthly limit, such as Groceries $800 or Gas $300. Two Cents shows what's left in each one, warns you as you get close, and turns red when you go over. A new month starts fresh automatically.
-- **Budget in your iMessage thread.** Log an expense in a couple of taps and it posts a bubble showing the amount, the category and what's left. You can also share a summary of the whole month.
+- **Monthly budgets that make sense at a glance.** Give each category a monthly limit, such as Groceries $800 or Gas $300. Two Cents shows what's left in each one, warns you as you get close, and turns red when you go over. You can also set an overall monthly budget above the category total, to leave room for the things you don't plan for. A new month starts fresh automatically.
+- **Budget in your iMessage thread.** Log an expense in a couple of taps and it posts a bubble showing the amount, the category and what's left. You can also share a summary of the whole month. Tap any bubble to see the latest numbers.
 - **Shared through iCloud.** One of you creates the budget and sends an invite. Two Cents uses Apple's built-in iCloud sharing, so there's nothing to sign up for.
 - **Who spent what.** Every expense records who logged it, and the People tab breaks down each person's spending by category.
-- **Siri and Shortcuts.** "Log Gas in Two Cents." "How much is left in Two Cents?" Every action is also in the Shortcuts app.
-- **Automatic Apple Pay logging.** Set up a Shortcuts Transaction automation once, and every Apple Pay tap is logged on its own, filed by store.
-- **Import from Apple Card or your bank.** Share a CSV export or a PDF statement to Two Cents, check the preview, and import.
-- **Savings goals and income.** Save toward goals a little each month, and log paychecks to see what's left to assign.
-- **Giving and tithing.** Mark a category as giving and set its limit as a percentage of income, like a 10% tithe.
-- **Reports.** A year at a glance, with export to CSV or PDF.
-- **Receipts, splits and tags**, **rollover and recurring bills**, and optional planning tools you turn on in **Settings → Features**.
-- **Notifications, widgets, Apple Watch and Mac.** See what's left from your Home Screen, Lock Screen, wrist or desk.
+- **Siri and Shortcuts.** "Log Gas in Two Cents." "How much is left in Two Cents?" "How much is left for Groceries in Two Cents?" Every action is also in the Shortcuts app.
+- **Automatic Apple Pay logging.** Set up a Shortcuts Transaction automation once, and every Apple Pay tap is logged on its own. Two Cents remembers which category each store belongs to.
+- **Widgets.** See what's left this month on your Home Screen (small, medium and large) or Lock Screen (circular and rectangular).
 
 ## Getting started
 

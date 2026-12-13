@@ -32,16 +32,12 @@ In your conversation, tap **＋**, then **More**, then **Two Cents**.
 
 ### How do I log Apple Pay purchases automatically?
 
-1. Add the [Log Wallet Transaction shortcut](https://www.icloud.com/shortcuts/05c7b5dda1ca43bab69aba12426843d8) (tap the link on your iPhone, then **Add Shortcut**).
-2. Open **Shortcuts → Automation → ＋ → Transaction**.
-3. Choose the cards to watch, keep **When I Tap**, and pick **Run Immediately**.
-4. Add the **Run Shortcut** action, choose **Log Wallet Transaction**, and set its input to **Shortcut Input**.
+1. Open **Shortcuts → Automation → ＋ → Transaction**.
+2. Choose the cards to watch, keep **When I Tap**, and pick **Run Immediately**.
+3. Add the **Log Wallet Transaction** action from Two Cents.
+4. Set **Amount**, **Merchant** and **Card or Pass** from the Shortcut Input.
 
-Apple doesn't allow sharing automations, only shortcuts, so step 2 is always done by hand. Prefer not to use the shared shortcut? In step 4, add Two Cents' own **Log Wallet Transaction** action instead, and set **Amount**, **Merchant**, **Card or Pass** and **Name** from the Shortcut Input. The same steps are in the app under **Settings → Siri, Shortcuts & Apple Wallet**.
-
-### Can I import transactions from Apple Card or my bank?
-
-Yes. Export transactions from Wallet (**Apple Card → Card Balance → Export Transactions → CSV**), or download a CSV from your bank, and share it to Two Cents. A preview shows every purchase with a category already picked before anything is imported. If your bank has no CSV export, share a PDF statement instead.
+The same steps are in the app under **Settings → Siri, Shortcuts & Apple Wallet**.
 
 ### Does Two Cents cost anything?
 
@@ -53,8 +49,6 @@ Stop sharing from **Settings → Invite Spouse → Stop Sharing**. To remove eve
 
 ## Requirements
 
-- iPhone (including iPhone Duo) or iPad with iOS / iPadOS 27 or later
-- Apple Watch with watchOS 11 or later (optional)
-- Mac with macOS 15 or later (optional)
+- iPhone with iOS 27 or later
 - iCloud turned on. Sharing needs both people signed in to iCloud.
 - Apple Pay logging needs a card in Apple Wallet and a Shortcuts automation.
