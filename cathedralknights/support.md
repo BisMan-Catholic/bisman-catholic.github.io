@@ -44,7 +44,7 @@ Tap **Join**, or scan the council's Tap to Join tag or QR code, and choose wheth
 
 ### How do I sign out or delete my information?
 
-See **Deleting your information** in the [privacy policy](../privacy/#deleting-your-information).
+See **Keeping and deleting your information** in the [privacy policy](../privacy/#keeping-and-deleting-your-information).
 
 ## Requirements
 
