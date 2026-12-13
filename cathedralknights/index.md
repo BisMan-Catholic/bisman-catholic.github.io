@@ -12,7 +12,7 @@ platforms: iPhone and iPad, iOS 17 or later · Member number to sign in
 icon: /cathedralknights/icon.svg
 description: Cathedral Knights is the free app of Knights of Columbus Council 6540, with the council calendar, messages, membership cards and dues.
 ---
-Cathedral Knights is the free app of Knights of Columbus Council 6540. It brings the council's calendar, officers' messages and news to your iPhone, keeps your membership card in Apple Wallet up to date as your dues are paid, and lets a man who wants to join send his details in seconds. No ads, no analytics and no tracking.
+Cathedral Knights is the free app of Knights of Columbus Council 6540. It brings the council's calendar, officers' messages and news to your iPhone, keeps your membership card in Apple Wallet up to date as your dues are paid, and takes a man who wants to join straight to the council's registration form. No ads, no analytics and no tracking.
 
 ## Features
 
@@ -22,7 +22,7 @@ Cathedral Knights is the free app of Knights of Columbus Council 6540. It brings
 - **Membership card.** The Council card in Apple Wallet for every member, plus the Assembly card for 4th degree, kept up to date as dues are paid.
 - **Dues.** When your dues are paid through, and whether you pay them automatically, with a link to manage that recurring payment or to pay online.
 - **Blessed Michael McGivney.** A tab on the Order's founder, with links to prayers, the Father McGivney Guild and reporting answered prayers.
-- **Tap to Join.** An App Clip that opens from an NFC tag or QR code so a prospect can join in seconds, and a *Tap to Join* button that opens the online council meeting while it's on.
+- **Tap to Join.** An App Clip that opens from an NFC tag or QR code and takes a prospect straight to the council's registration form, and a *Tap to Join* button that opens the online council meeting while it's on.
 
 The council website stays the source for events and news, so officers keep posting there as usual.
 
@@ -33,8 +33,8 @@ The council website stays the source for events and news, so officers keep posti
 3. Add your Council card (and Assembly card, for 4th degree) to Apple Wallet from the **Card** tab.
 4. Choose which events to be reminded about, and allow notifications for officers' announcements.
 
-Not a Knight yet? Tap **Join**, or scan the council's Tap to Join tag or QR code, to send the membership director your details.
+Not a Knight yet? Tap **Join**, or scan the council's Tap to Join tag or QR code, and choose whether you're new or transferring. Both open the registration form on the council's website.
 
 ## Privacy
 
-Cathedral Knights has no ads, analytics or tracking. Signing in checks your member number and last name against the council roster, which the council keeps on its own server; your membership card and dues come from there. Tap to Join sends the details you type to the council's membership director. Event reminders stay on your phone. Read the full [privacy policy](privacy/).
+Cathedral Knights has no ads, analytics or tracking. Signing in checks your member number and last name against the council roster, which the council keeps on its own server; your membership card and dues come from there. Tap to Join opens the registration form on the council's website. Event reminders stay on your phone. Read the full [privacy policy](privacy/).

@@ -40,7 +40,7 @@ Yes. Choose reminders per category or per event, optionally the evening before t
 
 ### I'm not a Knight yet. How do I join?
 
-Tap **Join**, or scan the council's Tap to Join tag or QR code, and send your details to the council's membership director.
+Tap **Join**, or scan the council's Tap to Join tag or QR code, and choose whether you're new to the Knights or transferring. Both open the registration form on the council's website, and a Brother Knight follows up with next steps.
 
 ### How do I sign out or delete my information?
 
