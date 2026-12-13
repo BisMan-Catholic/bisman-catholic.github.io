@@ -12,14 +12,14 @@ layout: default
 {%- assign app = site.pages | where: "app", page.app | where: "section", "overview" | first -%}
 {%- assign base = app.url -%}
 <div class="app-hero">
-  <img class="app-icon" src="{{ app.icon | relative_url }}" width="88" height="88" alt="{{ app.name }} icon">
+  <img class="app-icon" src="{{ app.icon | relative_url }}" width="88" height="88" alt="{{ app.app_name }} icon">
   <div>
-    <p class="app-name">{{ app.name }}</p>
+    <p class="app-name">{{ app.app_name }}</p>
     <p class="app-tagline">{{ app.tagline }}</p>
   </div>
 </div>
 
-<nav class="tabs" aria-label="{{ app.name }} pages">
+<nav class="tabs" aria-label="{{ app.app_name }} pages">
   <a href="{{ base | relative_url }}"{% if page.section == "overview" %} aria-current="page"{% endif %}>Overview</a>
   <a href="{{ base | append: 'privacy/' | relative_url }}"{% if page.section == "privacy" %} aria-current="page"{% endif %}>Privacy</a>
   <a href="{{ base | append: 'support/' | relative_url }}"{% if page.section == "support" %} aria-current="page"{% endif %}>Support</a>

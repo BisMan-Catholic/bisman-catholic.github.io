@@ -17,6 +17,7 @@ assets/                 site.css, the org logo and icons
 index.html              home page; lists every app automatically
 twocents/               Two Cents: index.md, privacy.md, support.md, icon.png
 cana/                   Cana: index.md, privacy.md, support.md, icon.svg
+cathedralknights/       Cathedral Knights: index.md, privacy.md, support.md, icon.svg
 .github/ISSUE_TEMPLATE/ public issue forms for all apps
 ```
 
@@ -26,7 +27,7 @@ Copy an app folder, for example `cana/`, to a new folder named for the app (lowe
 
 1. Replace the icon (`icon.png` or `icon.svg`, 256×256 or larger).
 2. In all three files, set `app:` to the folder name.
-3. In `index.md`, fill in the front matter (`name`, `tagline`, `summary`, `platforms`, `icon`, `order`, and `app_store_url` once it's on the App Store) and the overview.
+3. In `index.md`, fill in the front matter (`app_name`, `tagline`, `summary`, `platforms`, `icon`, `order`, and `app_store_url` once it's on the App Store) and the overview.
 4. Rewrite `privacy.md` from the app's `PRIVACY.md`, saying exactly the same things, and `support.md` from its README.
 
 The home page, tabs and support buttons pick up the new app on their own. The URLs for App Store Connect are then:

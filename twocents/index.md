@@ -5,7 +5,7 @@ section: overview
 order: 1
 title: Two Cents
 heading: About Two Cents
-name: Two Cents
+app_name: Two Cents
 store_name: "Two Cents: Couples Budget"
 tagline: A shared budget for two, right inside Messages.
 summary: "A shared monthly budget for couples, inside the app and in your iMessage thread, synced through iCloud. On the App Store as Two Cents: Couples Budget."

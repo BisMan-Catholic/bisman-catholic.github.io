@@ -8,12 +8,14 @@ Read this before changing anything.
 ## Layout
 
 - `_config.yml`, `_layouts/`, `_includes/`, `assets/`: the site shell.
-- One folder per app (`twocents/`, `cana/`): `index.md`, `privacy.md`,
+- One folder per app (`twocents/`, `cana/`, `cathedralknights/`): `index.md`, `privacy.md`,
   `support.md` and the icon. The README's **Adding an app** lists the steps.
 - `.github/ISSUE_TEMPLATE/`: the public issue forms for every app.
 
 ## Conventions
 
+- An app's display name is `app_name` in its `index.md`. Never use `name`:
+  Jekyll sets every page's `name` to its filename, which overrides front matter.
 - No plugins, external fonts or scripts, and no analytics.
 - Each `privacy.md` says exactly what the app's `PRIVACY.md` says, reworded
   only for the web. When an app's `PRIVACY.md` changes, update its page in

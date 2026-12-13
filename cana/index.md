@@ -5,7 +5,7 @@ section: overview
 order: 2
 title: Cana
 heading: About Cana
-name: Cana
+app_name: Cana
 tagline: Natural Family Planning charting for couples, on iPhone, iPad, Mac and Apple Watch.
 summary: Natural Family Planning charting for couples, with Billings, Creighton, Couple to Couple, Sympto-Thermal, Marquette and Boston Cross Check. Apple Health, iCloud sharing between spouses, and sharing a cycle with your provider.
 platforms: iPhone and iPad, iOS 27 or later · Mac and Apple Watch optional

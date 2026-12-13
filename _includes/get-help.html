@@ -3,13 +3,13 @@
   with the app's name filled in. Uses the overview page of the current app.
 {%- endcomment -%}
 {%- assign app = site.pages | where: "app", page.app | where: "section", "overview" | first -%}
-{%- capture prefix %}[{{ app.name }}] {% endcapture -%}
+{%- capture prefix %}[{{ app.app_name }}] {% endcapture -%}
 {%- assign q_title = prefix | url_encode -%}
-{%- assign q_app = app.name | url_encode -%}
+{%- assign q_app = app.app_name | url_encode -%}
 {%- assign issues = "https://github.com/" | append: site.issues_repo | append: "/issues" -%}
 <div class="help">
   <a class="button" href="{{ issues }}/new?template=bug.yml&amp;app={{ q_app }}&amp;title={{ q_title }}">Report a problem</a>
   <a class="button secondary" href="{{ issues }}/new?template=idea.yml&amp;app={{ q_app }}&amp;title={{ q_title }}">Suggest an idea</a>
 </div>
 <p class="muted">Both open a short form on GitHub. You need a free GitHub account to send it. Issues are public, so please leave out personal details{% if include.data_note %} and {{ include.data_note }}{% endif %}.</p>
-<p class="muted">Before opening a new one, you can <a href="{{ issues }}?q={{ prefix | url_encode }}">search existing reports for {{ app.name }}</a>.</p>
+<p class="muted">Before opening a new one, you can <a href="{{ issues }}?q={{ prefix | url_encode }}">search existing reports for {{ app.app_name }}</a>.</p>
