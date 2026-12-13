@@ -12,7 +12,7 @@ Found a bug or have an idea? Let us know.
 
 {% include get-help.html data_note="your real budget figures" %}
 
-In your report, say which device and OS version you're using, and the app version from **Settings → About**.
+In your report, say which device and OS version you're using, and the app version from **Settings → General → iPhone Storage → Two Cents**.
 
 For problems with iCloud, Messages, Apple Wallet or another part of iOS, check [Apple Support](https://support.apple.com/) first.
 
