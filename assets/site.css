@@ -115,6 +115,22 @@ h3 { font-size: 1.1rem; margin: 1.5rem 0 .4rem; }
 .shots-list::-webkit-scrollbar { height: 8px; }
 .shots-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
 
+/* Contact form */
+.contact { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1rem 1.1rem .25rem; margin: 1rem 0; }
+.contact p { margin: 0 0 .9rem; }
+.contact .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.contact label { display: block; font-weight: 600; color: var(--heading); margin-bottom: .3rem; font-size: .95rem; }
+.contact .optional { font-weight: 400; color: var(--muted); }
+.contact input, .contact select, .contact textarea {
+  width: 100%; font: inherit; color: var(--text); background: var(--bg);
+  border: 1px solid var(--border); border-radius: 8px; padding: .5rem .65rem;
+}
+.contact textarea { resize: vertical; min-height: 8rem; }
+.contact input:focus-visible, .contact select:focus-visible, .contact textarea:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; }
+.contact .button { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.contact .cf-turnstile { margin: 0 0 .9rem; }
+.contact .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
 .help { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0; }
 .button { display: inline-block; padding: .6rem 1.1rem; border-radius: 10px; background: var(--button-bg); color: var(--button-text); text-decoration: none; font-weight: 600; }
 .button.secondary { background: transparent; color: var(--link); border: 2px solid currentColor; }
@@ -125,4 +141,5 @@ h3 { font-size: 1.1rem; margin: 1.5rem 0 .4rem; }
   .app-card { flex-direction: column; }
   .app-hero .app-icon { width: 64px; height: 64px; }
   .shots figure { width: 180px; }
+  .contact .row { grid-template-columns: 1fr; }
 }

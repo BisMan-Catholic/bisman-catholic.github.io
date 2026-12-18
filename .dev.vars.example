@@ -1,0 +1,4 @@
+# Copy to .dev.vars for `npm run dev`. These are Cloudflare's public Turnstile test
+# secret (always passes) and a placeholder recipient; .dev.vars is not committed.
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+CONTACT_TO=you@example.com

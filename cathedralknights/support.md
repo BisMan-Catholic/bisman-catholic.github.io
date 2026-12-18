@@ -2,17 +2,18 @@
 layout: app
 app: cathedralknights
 section: support
+contact_form: true
 title: Cathedral Knights Support
 heading: Support
 description: How to get help with Cathedral Knights, answers to common questions, and what you need to run it.
 ---
 ## Get help
 
-Found a bug or have an idea? Let us know.
+Found a bug, have an idea or a question? Send a message and it comes straight to the developer.
+
+If it's a problem, say which device and OS version you're using, and the app version.
 
 {% include get-help.html data_note="your member number" %}
-
-In your report, say which device and OS version you're using, and the app version.
 
 For questions about your membership or dues, speak to a council officer. For problems with Apple Wallet, notifications or another part of iOS, check [Apple Support](https://support.apple.com/) first.
 
