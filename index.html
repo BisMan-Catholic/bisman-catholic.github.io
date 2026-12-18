@@ -27,6 +27,9 @@ title: BisMan Catholic
         <a href="{{ app.url | relative_url }}">Overview</a>
         <a href="{{ app.url | append: 'privacy/' | relative_url }}">Privacy Policy</a>
         <a href="{{ app.url | append: 'support/' | relative_url }}">Support</a>
+        {%- if app.app_store_url %}
+        <a href="{{ app.app_store_url }}">App Store</a>
+        {%- endif %}
       </p>
     </div>
   </li>

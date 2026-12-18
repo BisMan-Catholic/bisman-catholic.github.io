@@ -13,6 +13,26 @@ platforms: iPhone, iOS 27 or later · Apple Watch and Mac optional
 icon: /twocents/icon.png
 app_store_url: https://apps.apple.com/app/id6843227311
 description: Two Cents is a free iPhone app for couples who budget together, with a shared monthly budget in the app and in your iMessage thread.
+# From fastlane/screenshots/en-US in the app repo (6.9" iPhone), resized to 600 px wide.
+screenshots:
+  - file: screenshots/01-budget.jpg
+    alt: "The Budget tab: $729 left this month, with each category's spending against its limit."
+    caption: See what's left this month
+  - file: screenshots/02-activity.jpg
+    alt: "The Activity tab: recent expenses by day, each showing who logged it and its category."
+    caption: Every expense, and who logged it
+  - file: screenshots/03-who-spent.jpg
+    alt: "Who Spent: a chart and totals comparing each spouse's spending by category."
+    caption: Who spent what
+  - file: screenshots/04-add-expense.jpg
+    alt: "New Expense: an amount, a category picked from a grid, and the store's name."
+    caption: Log an expense in seconds
+  - file: screenshots/05-messages.jpg
+    alt: "A Messages conversation with Two Cents bubbles showing each expense and what's left in its category."
+    caption: Right in your iMessage thread
+  - file: screenshots/06-messages-log-expense.jpg
+    alt: "Logging an expense from the Two Cents app inside Messages, with a number pad and categories."
+    caption: Log and share from Messages
 ---
 Two Cents is a free iPhone app for couples who budget together. Set a monthly amount for each category, and log spending wherever it happens: in the app, in your iMessage thread, with Siri, or automatically when you pay with Apple Pay. Your budget syncs through iCloud, so you both see the same numbers within seconds. No accounts, no ads and no tracking.
 
