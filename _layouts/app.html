@@ -16,6 +16,9 @@ layout: default
   <div>
     <p class="app-name">{{ app.app_name }}</p>
     <p class="app-tagline">{{ app.tagline }}</p>
+    {%- if app.app_store_url %}
+    <p class="app-store"><a class="button" href="{{ app.app_store_url }}">View on the App Store</a></p>
+    {%- endif %}
   </div>
 </div>
 
@@ -24,6 +27,10 @@ layout: default
   <a href="{{ base | append: 'privacy/' | relative_url }}"{% if page.section == "privacy" %} aria-current="page"{% endif %}>Privacy</a>
   <a href="{{ base | append: 'support/' | relative_url }}"{% if page.section == "support" %} aria-current="page"{% endif %}>Support</a>
 </nav>
+
+{%- if page.section == "overview" %}
+{% include screenshots.html app=app %}
+{%- endif %}
 
 <article class="prose">
   <h1>{{ page.heading | default: page.title }}</h1>
