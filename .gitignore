@@ -1,0 +1,7 @@
+_site/
+.jekyll-cache/
+.jekyll-metadata
+node_modules/
+.wrangler/
+.dev.vars
+_config.deploy.yml

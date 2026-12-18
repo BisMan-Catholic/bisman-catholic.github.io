@@ -1,0 +1,61 @@
+{%- comment -%}
+  The contact form. The Worker (worker/index.js) takes it at /contact/send, checks
+  Turnstile, and emails it to the developer. Pass app="App name" to fix the app (as on
+  a support page); leave it out to show a list of apps. Pages that include this set
+  `contact_form: true` in their front matter, so the layout loads Turnstile and allows
+  the form in its Content Security Policy.
+{%- endcomment -%}
+{%- assign apps = site.pages | where: "section", "overview" | sort: "order" -%}
+{%- assign uid = include.app | default: "site" | slugify -%}
+<form class="contact" method="post" action="{{ '/contact/send' | relative_url }}">
+  {%- if include.app %}
+  <input type="hidden" name="app" value="{{ include.app | escape }}">
+  {%- else %}
+  <p>
+    <label for="{{ uid }}-app">About</label>
+    <select id="{{ uid }}-app" name="app" required>
+      {%- for a in apps %}
+      <option>{{ a.app_name }}</option>
+      {%- endfor %}
+      <option>This website</option>
+      <option>Something else</option>
+    </select>
+  </p>
+  {%- endif %}
+  <p>
+    <label for="{{ uid }}-kind">What's it about?</label>
+    <select id="{{ uid }}-kind" name="kind" required>
+      <option>A problem</option>
+      <option>An idea</option>
+      <option>A question</option>
+      <option>Something else</option>
+    </select>
+  </p>
+  <div class="row">
+    <p>
+      <label for="{{ uid }}-name">Your name</label>
+      <input id="{{ uid }}-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+    </p>
+    <p>
+      <label for="{{ uid }}-email">Your email</label>
+      <input id="{{ uid }}-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+    </p>
+  </div>
+  {%- if include.app %}
+  <p>
+    <label for="{{ uid }}-device">Device, OS and app version <span class="optional">(optional)</span></label>
+    <input id="{{ uid }}-device" name="device" type="text" maxlength="200" placeholder="iPhone 17, iOS 27.2, {{ include.app }} 1.1">
+  </p>
+  {%- endif %}
+  <p>
+    <label for="{{ uid }}-message">Message</label>
+    <textarea id="{{ uid }}-message" name="message" rows="7" minlength="10" maxlength="5000" required></textarea>
+  </p>
+  <p class="trap" aria-hidden="true">
+    <label for="{{ uid }}-website">Leave this empty</label>
+    <input id="{{ uid }}-website" name="website" type="text" tabindex="-1" autocomplete="off">
+  </p>
+  <div class="cf-turnstile" data-sitekey="{{ site.turnstile_site_key }}" data-theme="auto" data-size="flexible"></div>
+  <p><button class="button" type="submit">Send message</button></p>
+</form>
+<p class="muted">Your message is emailed straight to the developer, who replies from their own address. It isn't posted anywhere or kept on this site.{% if include.data_note %} Please don't include {{ include.data_note }}.{% endif %} To stop spam, the form uses <a href="https://www.cloudflare.com/turnstile-privacy-policy/">Cloudflare Turnstile</a>, which checks that you're a person and doesn't read what you type.</p>

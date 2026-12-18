@@ -1,0 +1,19 @@
+{
+  "name": "bismancatholic-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker that serves bismancatholic.app and sends its contact form.",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "jekyll build",
+    "test": "node --test worker/*.test.js",
+    "dev": "jekyll build && wrangler dev",
+    "deploy": "jekyll build && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}

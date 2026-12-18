@@ -2,17 +2,18 @@
 layout: app
 app: cana
 section: support
+contact_form: true
 title: Cana Support
 heading: Support
 description: How to get help with Cana, answers to common questions, and what you need to run it.
 ---
 ## Get help
 
-Found a bug or have an idea? Let us know.
+Found a bug, have an idea or a question? Send a message and it comes straight to the developer.
+
+If it's a problem, say which device and OS version you're using, and the app version.
 
 {% include get-help.html data_note="your real chart (use made-up observations instead)" %}
-
-In your report, say which device and OS version you're using, and the app version.
 
 For problems with iCloud, Messages, Apple Health or another part of iOS or macOS, check [Apple Support](https://support.apple.com/) first.
 

@@ -1,0 +1,121 @@
+# Repo-specific: builds the site with Jekyll and deploys it, with the contact form Worker, to Cloudflare Workers.
+name: Deploy
+
+# Pull requests: build the site, test the Worker and check the Wrangler config.
+# main: the same, then deploy to https://bismancatholic.app.
+#
+# Settings → Secrets and variables → Actions
+#   Variables: CLOUDFLARE_ACCOUNT_ID, TURNSTILE_SITE_KEY
+#   Secrets:   CLOUDFLARE_API_TOKEN, CONTACT_TO, TURNSTILE_SECRET_KEY
+# The secrets are copied into the Worker on every deploy, so GitHub is the one place to change them.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  WRANGLER_SEND_METRICS: "false"
+  JEKYLL_ENV: production
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+      - name: Fill in the Turnstile site key
+        if: github.event_name != 'pull_request'
+        env:
+          TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
+        run: |
+          test -n "$TURNSTILE_SITE_KEY" || { echo "::error::Add the TURNSTILE_SITE_KEY variable"; exit 1; }
+          printf 'turnstile_site_key: "%s"\n' "$TURNSTILE_SITE_KEY" > _config.deploy.yml
+
+      - name: Build the site
+        run: |
+          configs=_config.yml
+          if [ -f _config.deploy.yml ]; then configs="$configs,_config.deploy.yml"; fi
+          bundle exec jekyll build --config "$configs"
+
+      - name: Check the Worker config
+        run: npx wrangler deploy --dry-run --outdir /tmp/worker
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: _site
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://bismancatholic.app
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: _site
+
+      - name: Check the settings
+        env:
+          CONTACT_TO: ${{ secrets.CONTACT_TO }}
+          TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
+        run: |
+          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID CONTACT_TO TURNSTILE_SECRET_KEY; do
+            test -n "${!name}" || { echo "::error::Add $name (see the top of deploy.yml)"; exit 1; }
+          done
+
+      - name: Deploy Worker
+        run: npx wrangler deploy
+
+      - name: Copy secrets into the Worker
+        env:
+          CONTACT_TO: ${{ secrets.CONTACT_TO }}
+          TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
+        run: |
+          umask 077
+          node -e '
+            const names = ["CONTACT_TO", "TURNSTILE_SECRET_KEY"];
+            const out = Object.fromEntries(names.map(n => [n, process.env[n]]));
+            require("fs").writeFileSync("/tmp/secrets.json", JSON.stringify(out));'
+          npx wrangler secret bulk /tmp/secrets.json
+          rm -f /tmp/secrets.json
+
+      - name: Smoke test
+        run: |
+          sleep 5
+          curl -fsS -o /dev/null https://bismancatholic.app/
+          curl -fsS -o /dev/null https://bismancatholic.app/twocents/privacy/
+          curl -fsS https://bismancatholic.app/contact/ | grep -q cf-turnstile
+          test "$(curl -s -o /dev/null -w '%{http_code}' https://bismancatholic.app/contact/send)" = 405

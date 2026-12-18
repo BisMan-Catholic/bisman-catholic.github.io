@@ -2,17 +2,18 @@
 layout: app
 app: twocents
 section: support
+contact_form: true
 title: Two Cents Support
 heading: Support
 description: How to get help with Two Cents, answers to common questions, and what you need to run it.
 ---
 ## Get help
 
-Found a bug or have an idea? Let us know.
+Found a bug, have an idea or a question? Send a message and it comes straight to the developer.
+
+If it's a problem, say which device and OS version you're using, and the app version from **Settings → General → iPhone Storage → Two Cents**.
 
 {% include get-help.html data_note="your real budget figures" %}
-
-In your report, say which device and OS version you're using, and the app version from **Settings → General → iPhone Storage → Two Cents**.
 
 For problems with iCloud, Messages, Apple Wallet or another part of iOS, check [Apple Support](https://support.apple.com/) first.
 

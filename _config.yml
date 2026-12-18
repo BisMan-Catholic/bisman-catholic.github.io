@@ -1,12 +1,17 @@
 title: BisMan Catholic
 tagline: Free, private apps for Catholic families, built for iPhone, iPad, Mac and Apple Watch.
 description: Privacy policies, support and overviews for the BisMan Catholic apps.
-url: https://bisman-catholic.github.io
+url: https://bismancatholic.app
 baseurl: ""
 
-# Public repository where people report problems and suggest ideas for every app.
-# The app repositories are private, so their own Issues pages aren't reachable by the public.
-issues_repo: BisMan-Catholic/bisman-catholic.github.io
+# Public repository whose issue forms support pages offer as an alternative to the
+# contact form. Its GitHub name; GitHub redirects the old name.
+issues_repo: BisMan-Catholic/bismancatholic.app
+
+# Cloudflare Turnstile site key for the contact form. This is Cloudflare's public
+# test key, which always passes, for local builds. The deploy workflow replaces it
+# with the TURNSTILE_SITE_KEY repository variable.
+turnstile_site_key: 1x00000000000000000000AA
 
 permalink: pretty
 markdown: kramdown
@@ -14,10 +19,19 @@ kramdown:
   input: GFM
   auto_ids: true
 
-# No plugins: nothing is loaded from outside the site.
+# No plugins. The only thing loaded from outside the site is Turnstile, on pages with the contact form.
 plugins: []
 
 exclude:
+  - CNAME
+  - worker
+  - wrangler.toml
+  - package.json
+  - package-lock.json
+  - node_modules
+  - .wrangler
+  - .dev.vars
+  - .dev.vars.example
   - README.md
   - CLAUDE.md
   - AGENTS.md
