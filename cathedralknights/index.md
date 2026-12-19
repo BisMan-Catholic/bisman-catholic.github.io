@@ -10,6 +10,7 @@ tagline: The Knights of Columbus Council 6540 app for iPhone and iPad.
 summary: The council's calendar, officers' messages and news, your membership card in Apple Wallet, your dues, and Tap to Join for men who want to become Knights.
 platforms: iPhone and iPad, iOS 17 or later · Member number to sign in
 icon: /cathedralknights/icon.svg
+app_store_url: https://apps.apple.com/us/app/cathedral-knights/id6846265898
 description: Cathedral Knights is the free app of Knights of Columbus Council 6540, with the council calendar, messages, membership cards and dues.
 ---
 Cathedral Knights is the free app of Knights of Columbus Council 6540. It brings the council's calendar, officers' messages and news to your iPhone, keeps your membership card in Apple Wallet up to date as your dues are paid, and takes a man who wants to join straight to the council's registration form. No ads, no analytics and no tracking.
@@ -28,7 +29,7 @@ The council website stays the source for events and news, so officers keep posti
 
 ## Getting started
 
-1. Install Cathedral Knights from the App Store.
+1. Install Cathedral Knights from the [App Store]({{ page.app_store_url }}).
 2. Browse the calendar, messages and news right away. To see your membership card and dues, sign in with your member number and last name.
 3. Add your Council card (and Assembly card, for 4th degree) to Apple Wallet from the **Card** tab.
 4. Choose which events to be reminded about, and allow notifications for officers' announcements.
