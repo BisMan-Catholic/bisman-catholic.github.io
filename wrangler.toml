@@ -11,6 +11,8 @@ compatibility_date = "2026-12-01"
 # domains with this list.
 routes = [
   { pattern = "bismancatholic.app", custom_domain = true },
+  # Redirected to bismancatholic.app by worker/index.js.
+  { pattern = "www.bismancatholic.app", custom_domain = true },
 ]
 workers_dev = true
 
@@ -19,8 +21,9 @@ directory = "./_site"
 binding = "ASSETS"
 html_handling = "auto-trailing-slash"
 not_found_handling = "404-page"
-# Everything else is a file in _site and never runs the Worker.
-run_worker_first = ["/contact/send", "/contact/send/"]
+# Every request runs the Worker first, so it can redirect www.bismancatholic.app
+# whatever the path; it hands everything else to the static assets.
+run_worker_first = true
 
 # Outbound email through Cloudflare Email Service. No address is listed here: the
 # recipient comes from the CONTACT_TO secret, which must be a verified destination

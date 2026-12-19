@@ -63,7 +63,9 @@ Locally, the form uses Turnstile's public test keys, and `wrangler dev` writes t
 
 **Deploy** (`.github/workflows/deploy.yml`) builds the site and tests the Worker on every pull request. On `main` it also deploys the Worker, with the site as its static assets, to `bismancatholic.app`, and copies the secrets into it.
 
-How the form works: the browser posts to `/contact/send`, the only path that runs the Worker. The Worker checks the fields, the hidden honeypot field, a rate limit of 5 messages a minute per IP, and the Turnstile token. Then it emails the message through Cloudflare Email Service from `CONTACT_FROM` to `CONTACT_TO`, with the visitor as Reply-To, and redirects to `/contact/sent/` or `/contact/problem/`. Nothing is stored.
+Every request runs the Worker first. It redirects `www.bismancatholic.app` to `bismancatholic.app` (keeping the path), handles the form, and hands everything else to the static files.
+
+How the form works: the browser posts to `/contact/send`. The Worker checks the fields, the hidden honeypot field, a rate limit of 5 messages a minute per IP, and the Turnstile token. Then it emails the message through Cloudflare Email Service from `CONTACT_FROM` to `CONTACT_TO`, with the visitor as Reply-To, and redirects to `/contact/sent/` or `/contact/problem/`. Nothing is stored.
 
 One-time setup in Cloudflare and GitHub:
 

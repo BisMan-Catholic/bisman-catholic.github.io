@@ -1,8 +1,9 @@
 // The Worker behind https://bismancatholic.app.
 //
-// Static assets (the Jekyll build in _site/) are served by Cloudflare without running
-// this code. Only POST /contact/send reaches it (see run_worker_first in wrangler.toml):
-// it checks the form and Turnstile, then emails the message to the developer.
+// Every request runs this first (run_worker_first in wrangler.toml). It redirects
+// www.bismancatholic.app to bismancatholic.app, takes POST /contact/send (checks the form
+// and Turnstile, then emails the message to the developer), and hands everything else to
+// the static assets, the Jekyll build in _site/.
 //
 // Settings (see README › Hosting on Cloudflare):
 //   CONTACT_FROM          var     sender on bismancatholic.app, onboarded in Email Service
@@ -20,6 +21,13 @@ export const KINDS = ["A problem", "An idea", "A question", "Something else"];
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.hostname.startsWith("www.")) {
+      url.hostname = url.hostname.slice(4);
+      url.protocol = "https:";
+      url.port = "";
+      url.hash = "";
+      return Response.redirect(url.toString(), 301);
+    }
     if (url.pathname === "/contact/send" || url.pathname === "/contact/send/") {
       if (request.method !== "POST") {
         return new Response("Method not allowed", { status: 405, headers: { allow: "POST" } });
