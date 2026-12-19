@@ -10,6 +10,55 @@ tagline: Natural Family Planning charting for couples, on iPhone, iPad, Mac and 
 summary: Natural Family Planning charting for couples, with Billings, Creighton, Couple to Couple, Sympto-Thermal, Marquette and Boston Cross Check. Apple Health, iCloud sharing between spouses, and sharing a cycle with your provider.
 platforms: iPhone and iPad, iOS 27 or later · Mac and Apple Watch optional
 icon: /cana/icon.svg
+# From the app's Screenshots workflow (iPhone, iMessage app and iPad), resized to 600 and 900 px wide. Demo data.
+screenshots:
+  - file: screenshots/01-today.jpg
+    alt: "The Today tab: cycle day 18, after fertile time, with recent days charted in Creighton stamps."
+    caption: Today at a glance
+  - file: screenshots/02-chart.jpg
+    alt: "A full cycle charted in Creighton Model notation, with stamps, codes, a temperature line and the Peak marked."
+    caption: Each method in its own notation
+  - file: screenshots/03-cycles.jpg
+    alt: "The Cycles list: past cycles with their length, Peak day and a strip of stamps."
+    caption: Every cycle, kept
+  - file: screenshots/04-share.jpg
+    alt: "The Share tab: invite your spouse with iCloud, and providers you can send a cycle to."
+    caption: Chart together, share with your provider
+  - file: screenshots/05-log-day.jpg
+    alt: "Logging a day: bleeding, cervical mucus observations and waking temperature."
+    caption: Log a day in seconds
+  - file: screenshots/06-sympto-thermal.jpg
+    alt: "A Sympto-Thermal chart with a temperature shift, coverline and the method's summary."
+    caption: Sympto-Thermal, with temperatures
+messages_screenshots:
+  - file: screenshots/messages-01-send-cycle.jpg
+    alt: "A Messages conversation where a cycle is sent as a chart bubble with its PDF attached."
+    caption: Send a cycle in Messages
+  - file: screenshots/messages-02-choose-cycle.jpg
+    alt: "Choosing which cycle to send from the Cana app inside Messages."
+    caption: Pick any cycle to send
+  - file: screenshots/messages-03-chart-today.jpg
+    alt: "Charting today's observations from the Cana app inside Messages."
+    caption: Chart today from Messages
+ipad_screenshots:
+  - file: screenshots/ipad-01-today.jpg
+    alt: "Cana on iPad: the Today tab with the current cycle day and recent days."
+    caption: Today
+  - file: screenshots/ipad-02-chart.jpg
+    alt: "A Creighton Model chart on iPad, showing the whole cycle across the screen."
+    caption: Chart
+  - file: screenshots/ipad-03-cycles.jpg
+    alt: "The Cycles list on iPad."
+    caption: Cycles
+  - file: screenshots/ipad-04-share.jpg
+    alt: "The Share tab on iPad, with spouse sharing and providers."
+    caption: Share
+  - file: screenshots/ipad-05-log-day.jpg
+    alt: "Logging a day on iPad, in a sheet over the Today tab."
+    caption: Log a day
+  - file: screenshots/ipad-06-sympto-thermal.jpg
+    alt: "A Sympto-Thermal chart on iPad with its temperature line and summary."
+    caption: Sympto-Thermal
 description: Cana is Natural Family Planning charting for couples, supporting six methods, each charted in its own notation.
 ---
 Cana supports six methods, each charted in its own notation:
