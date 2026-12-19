@@ -1,11 +1,18 @@
 {%- comment -%}
-  Screenshot gallery for an app's overview page. Lists `screenshots` from the
-  app's index.md front matter, each with `file` (relative to the app folder),
-  `alt` and an optional `caption`. Scrolls sideways with CSS only: no scripts.
+  Screenshot gallery for an app's overview page. Lists `screenshots` (iPhone) and
+  `ipad_screenshots` from the app's index.md front matter, each with `file` (relative
+  to the app folder), `alt` and an optional `caption`. Each list is a row that scrolls
+  sideways with CSS only: no scripts. When an app has both, each row gets a label.
 {%- endcomment -%}
 {%- assign app = include.app -%}
-{%- if app.screenshots and app.screenshots.size > 0 %}
+{%- assign has_phone = false -%}
+{%- assign has_pad = false -%}
+{%- if app.screenshots and app.screenshots.size > 0 %}{% assign has_phone = true %}{% endif -%}
+{%- if app.ipad_screenshots and app.ipad_screenshots.size > 0 %}{% assign has_pad = true %}{% endif -%}
+{%- if has_phone or has_pad %}
 <section class="shots" aria-label="{{ app.app_name }} screenshots">
+  {%- if has_phone %}
+  {%- if has_pad %}<p class="shots-label">iPhone</p>{% endif %}
   <ul class="shots-list">
     {%- for shot in app.screenshots %}
     <li>
@@ -18,5 +25,21 @@
     </li>
     {%- endfor %}
   </ul>
+  {%- endif %}
+  {%- if has_pad %}
+  {%- if has_phone %}<p class="shots-label">iPad</p>{% endif %}
+  <ul class="shots-list shots-ipad">
+    {%- for shot in app.ipad_screenshots %}
+    <li>
+      <figure>
+        <img src="{{ app.url | append: shot.file | relative_url }}" alt="{{ shot.alt | escape }}" width="{{ shot.width | default: 900 }}" height="{{ shot.height | default: 1200 }}" loading="lazy" decoding="async">
+        {%- if shot.caption %}
+        <figcaption>{{ shot.caption }}</figcaption>
+        {%- endif %}
+      </figure>
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
 </section>
 {%- endif %}
