@@ -11,8 +11,9 @@ Read this before changing anything.
 - `_config.yml`, `_layouts/`, `_includes/`, `assets/`: the site shell.
 - One folder per app (`twocents/`, `cana/`, `cathedralknights/`): `index.md`, `privacy.md`,
   `support.md` and the icon. The README's **Adding an app** lists the steps.
-- `worker/index.js` and `wrangler.toml`: the Worker. It only runs for
-  `POST /contact/send`; everything else is a static file from `_site/`.
+- `worker/index.js` and `wrangler.toml`: the Worker. It runs first for every
+  request: it redirects `www.` to the bare domain, handles `POST /contact/send`,
+  and hands everything else to the static files from `_site/`.
   `npm test` runs its tests. README › Hosting on Cloudflare has the setup.
 - `.github/ISSUE_TEMPLATE/`: the public issue forms for every app.
 

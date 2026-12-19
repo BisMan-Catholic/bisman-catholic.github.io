@@ -105,3 +105,13 @@ test("only POST is allowed, and other paths go to the assets", async () => {
   const page = await worker.fetch(new Request("https://bismancatholic.app/twocents/"), e);
   assert.equal(await page.text(), "asset");
 });
+
+test("www redirects to the bare domain, keeping the path and query", async () => {
+  const e = env();
+  const res = await worker.fetch(new Request("https://www.bismancatholic.app/twocents/support/?q=1#x"), e);
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get("location"), "https://bismancatholic.app/twocents/support/?q=1");
+  const post = await worker.fetch(new Request("http://www.bismancatholic.app/contact/send", { method: "POST" }), e);
+  assert.equal(post.status, 301);
+  assert.equal(post.headers.get("location"), "https://bismancatholic.app/contact/send");
+});
