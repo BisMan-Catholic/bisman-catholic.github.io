@@ -34,7 +34,7 @@ Copy an app folder, for example `cana/`, to a new folder named for the app (lowe
 1. Replace the icon (`icon.png` or `icon.svg`, 256×256 or larger).
 2. In all three files, set `app:` to the folder name.
 3. In `index.md`, fill in the front matter (`app_name`, `tagline`, `summary`, `platforms`, `icon`, `order`, and `app_store_url` once it's on the App Store) and the overview.
-4. Add screenshots, if there are any: resize the 6.9" iPhone screenshots from the app's `fastlane/screenshots/en-US` (or its **Screenshots** workflow artifact) to 600 px wide, save them in `<folder>/screenshots/`, and list them under `screenshots:` in `index.md`, each with `file`, `alt` and `caption`. The overview page shows them in a row that scrolls sideways.
+4. Add screenshots, if there are any: resize the 6.9" iPhone screenshots from the app's `fastlane/screenshots/en-US` (or its **Screenshots** workflow artifact) to 600 px wide, save them in `<folder>/screenshots/`, and list them under `screenshots:` in `index.md`, each with `file`, `alt` and `caption`. iPad screenshots, resized to 900 px wide, go under `ipad_screenshots:`. The overview page shows each list in a row that scrolls sideways.
 5. Rewrite `privacy.md` from the app's `PRIVACY.md`, saying exactly the same things, and `support.md` from its README. Keep `contact_form: true` in the support page's front matter.
 6. Add the app's name to `APPS` in `worker/index.js`, so the contact form accepts it.
 
